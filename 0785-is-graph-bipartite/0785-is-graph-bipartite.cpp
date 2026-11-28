@@ -1,11 +1,11 @@
 class Solution {
 private:
-    bool dfs(int node,vector<vector<int>>&graph,int col,vector<int>&color){
+    bool dfs(int node,vector<vector<int>>&graph,vector<int>&color,int col){
         color[node]=col;
-        for(auto neighbor:graph[node]){
-            if(color[neighbor]==col) return false;
-            if(color[neighbor]==-1){
-                if(dfs(neighbor,graph,!col,color)==false) return false;
+        for(auto neigh:graph[node]){
+            if(color[neigh]==col) return false;
+            if(color[neigh]==-1) {
+                if(dfs(neigh,graph,color,!col)==false) return false;
             }
         }
         return true;
@@ -15,9 +15,8 @@ public:
         int n=graph.size();
         vector<int>color(n,-1);
         for(int i=0;i<n;i++){
-            if(color[i]==-1){
-                if(dfs(i,graph,0,color)==false) return false;
-            }
+            if(color[i]==-1)
+                if(dfs(i,graph,color,0)==false) return false;
         }
         return true;
     }
