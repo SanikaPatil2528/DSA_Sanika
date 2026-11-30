@@ -1,29 +1,26 @@
 class Solution {
 public:
     bool canFinish(int numCourses, vector<vector<int>>& prerequisites) {
+        vector<vector<int>>graph(numCourses);
         vector<int>indegree(numCourses,0);
-        vector<vector<int>>adj(numCourses);
-        for(int i=0;i<prerequisites.size();i++){
-            adj[prerequisites[i][1]].push_back(prerequisites[i][0]);
-            indegree[prerequisites[i][0]]++;
+        for(auto edge:prerequisites){
+            graph[edge[1]].push_back(edge[0]);
+            indegree[edge[0]]++;
         }
-
         queue<int>q;
         for(int i=0;i<numCourses;i++)
-            if(indegree[i]==0) q.push(i);
+            if(!indegree[i]) q.push(i);
         
-        int topoSize=0;
+        int complete=0;
         while(!q.empty()){
             int node=q.front();
             q.pop();
-            topoSize++;
-            for(auto neigh:adj[node]){
+            complete++;
+            for(int neigh:graph[node]){
                 indegree[neigh]--;
-                if(indegree[neigh]==0) q.push(neigh);
+                if(!indegree[neigh]) q.push(neigh);
             }
         }
-
-        if(topoSize<numCourses) return false;
-        return true;
+        return complete==numCourses;
     }
 };
